@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101923"><meta name="description" content="Terminal de códigos para dinámicas grupales">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>MISSION ALERT</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">MISSION ALERT</div><div class="brand-sub">GROUP CHALLENGE TERMINAL</div></div></div>
+      <button class="icon-button" id="settingsToggle" aria-label="Abrir opciones" title="Opciones">⚙</button>
+    </header>
+
+    <section class="terminal" aria-live="polite">
+      <div class="status-line"><span class="status-dot"></span><span id="systemStatus">SISTEMA LISTO</span><span class="version">V1.2</span></div>
+      <div class="eyebrow">ACCESO DE MISIÓN</div>
+      <h1>INGRESA EL CÓDIGO</h1>
+      <p class="instruction">Introduce tu código para desbloquear el desafío</p>
+      <div class="code-display" id="codeDisplay" aria-label="Código introducido">_ _ _ _</div>
+      <div class="keypad" id="keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <button class="utility" data-key="clear">BORRAR</button><button data-key="0">0</button><button class="enter" data-key="enter">ENTER ↵</button>
+      </div>
+      <div class="feedback" id="feedback"><span class="feedback-icon">◈</span><span id="feedbackText">ESPERANDO CÓDIGO...</span></div>
+    </section>
+    <footer><span>MISSION CONTROL</span><span id="activeCount">0 CÓDIGOS ACTIVOS</span></footer>
+  </main>
+
+  <dialog id="successDialog" class="success-sheet" aria-labelledby="successTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" id="closeSuccess" aria-label="Cerrar ventana">✕</button>
+    <div class="success-content">
+      <div class="success-emblem" aria-hidden="true">🏆</div>
+      <div class="eyebrow">DESAFÍO DESBLOQUEADO</div>
+      <h2 id="successTitle">¡ENHORABUENA!</h2>
+      <p id="successMessage">Has desbloqueado el desafío correctamente.</p>
+      <button class="primary continue-button" id="continueSuccess">CONTINUAR</button>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-head"><div><div class="eyebrow">MISSION CONTROL</div><h2>Configuración</h2></div><button class="icon-button" id="closeSettings" aria-label="Cerrar">✕</button></div>
+    <p class="helper">Administra los códigos que podrán utilizar los participantes. Los cambios se guardan en este dispositivo.</p>
+    <div class="counter-row"><strong>Códigos activos</strong><span id="codeCounter">0 / 12</span></div>
+    <div id="codeList" class="code-list"></div>
+    <form id="codeForm" class="code-form">
+      <h3 id="formTitle">Añadir código</h3>
+      <label for="codeInput">Código (4 a 8 dígitos)</label>
+      <input id="codeInput" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Ej. 4821" required>
+      <label for="messageInput">Mensaje al acertar (opcional)</label>
+      <input id="messageInput" maxlength="60" placeholder="¡Enhorabuena! Has desbloqueado el desafío.">
+      <div class="form-actions"><button type="button" class="secondary" id="cancelEdit" hidden>Cancelar</button><button type="submit" class="primary" id="saveCode">Guardar código</button></div>
+      <p class="form-note" id="formNote">Puedes guardar hasta 12 códigos diferentes.</p>
+    </form>
+    <section class="sound-settings" aria-labelledby="soundTitle">
+      <h3 id="soundTitle">Sonido de victoria</h3>
+      <p class="helper">Elige un audio guardado en tu dispositivo. Se utilizará cada vez que un participante acierte un código.</p>
+      <label class="file-picker" for="successSoundInput">
+        <span>＋</span><span id="soundFileName">Seleccionar audio (MP3, WAV u OGG)</span>
+      </label>
+      <input id="successSoundInput" class="visually-hidden" type="file" accept="audio/*">
+      <div class="sound-actions">
+        <button type="button" class="secondary" id="previewSuccessSound">▶ Escuchar</button>
+        <button type="button" class="secondary" id="resetSuccessSound">Restaurar sonido original</button>
+      </div>
+      <p class="form-note" id="soundNote">Si no seleccionas un archivo, se utilizará el sonido provisional integrado.</p>
+    </section>
+    <section class="sound-settings" aria-labelledby="failSoundTitle">
+      <h3 id="failSoundTitle">Sonido de error</h3>
+      <p class="helper">Personaliza el pitido que se reproduce cuando alguien introduce un código incorrecto.</p>
+      <label class="file-picker" for="failSoundInput"><span>＋</span><span id="failSoundFileName">Seleccionar audio (MP3, WAV u OGG)</span></label>
+      <input id="failSoundInput" class="visually-hidden" type="file" accept="audio/*">
+      <div class="sound-actions"><button type="button" class="secondary" id="previewFailSound">▶ Escuchar</button><button type="button" class="secondary" id="resetFailSound">Restaurar pitido original</button></div>
+      <p class="form-note" id="failSoundNote">Si no seleccionas un archivo, se utilizará el pitido provisional integrado.</p>
+    </section>
+    <div class="settings-bottom"><button class="secondary" id="testSuccess">▶ Probar éxito</button><button class="secondary" id="testFail">♪ Probar error</button></div>
+    <p class="privacy-note">Esta versión guarda los códigos únicamente en el almacenamiento local del navegador. No se envían a ningún servidor.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body></html>

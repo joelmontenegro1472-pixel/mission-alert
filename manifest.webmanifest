@@ -1,0 +1,13 @@
+{
+  "name": "MISSION ALERT - Group Challenge Terminal",
+  "short_name": "MISSION ALERT",
+  "description": "Terminal de códigos para dinámicas grupales",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b121a",
+  "theme_color": "#101923",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
